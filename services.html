@@ -1,0 +1,1605 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Services — Nexora Digital Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --black: #0a0a0a;
+        --white: #f5f2ed;
+        --accent: #c8ff00;
+        --accent-dim: #9fcc00;
+        --border: rgba(245, 242, 237, 0.12);
+        --card-bg: #111111;
+        --font-display: "Syne", sans-serif;
+        --font-body: "DM Sans", sans-serif;
+      }
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: var(--font-body);
+        background: var(--black);
+        color: var(--white);
+        overflow-x: hidden;
+        cursor: none;
+      }
+      .cursor {
+        position: fixed;
+        width: 12px;
+        height: 12px;
+        background: var(--accent);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.2s,
+          height 0.2s;
+        mix-blend-mode: difference;
+      }
+      .cursor-ring {
+        position: fixed;
+        width: 36px;
+        height: 36px;
+        border: 1px solid rgba(200, 255, 0, 0.4);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        transition: transform 0.12s ease-out;
+      }
+      body:has(a:hover) .cursor,
+      body:has(button:hover) .cursor {
+        width: 20px;
+        height: 20px;
+      }
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 24px 60px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid transparent;
+        transition:
+          border-color 0.3s,
+          background 0.3s,
+          padding 0.3s;
+      }
+      nav.scrolled {
+        background: rgba(10, 10, 10, 0.92);
+        backdrop-filter: blur(16px);
+        border-color: var(--border);
+        padding: 16px 60px;
+      }
+      .nav-logo {
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 800;
+        letter-spacing: -0.02em;
+        color: var(--white);
+        text-decoration: none;
+      }
+      .nav-logo span {
+        color: var(--accent);
+      }
+      .nav-links {
+        display: flex;
+        gap: 40px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 14px;
+        font-weight: 400;
+        color: rgba(245, 242, 237, 0.6);
+        text-decoration: none;
+        letter-spacing: 0.04em;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: var(--white);
+      }
+      .nav-cta {
+        font-family: var(--font-body);
+        font-size: 13px;
+        font-weight: 500;
+        padding: 10px 22px;
+        background: var(--accent);
+        color: var(--black);
+        border: none;
+        border-radius: 100px;
+        cursor: none;
+        letter-spacing: 0.02em;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+      }
+      .nav-cta:hover {
+        background: var(--accent-dim);
+        transform: scale(1.03);
+      }
+      /* Page header */
+      .page-hero {
+        padding: 160px 60px 80px;
+        border-bottom: 1px solid var(--border);
+        position: relative;
+        overflow: visible;
+      }
+      .page-hero-bg {
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          ellipse 60% 70% at 80% 50%,
+          rgba(200, 255, 0, 0.06) 0%,
+          transparent 60%
+        );
+        pointer-events: none;
+      }
+      .page-tag {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 28px;
+        opacity: 0;
+        animation: fadeUp 0.7s 0.1s forwards;
+      }
+      .page-tag::before {
+        content: "";
+        width: 24px;
+        height: 1px;
+        background: var(--accent);
+      }
+      .page-hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(36px, 9vw, 96px);
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        opacity: 0;
+        animation: fadeUp 0.8s 0.25s forwards;
+      }
+      .page-hero h1 em {
+        font-style: italic;
+        font-weight: 400;
+        color: rgba(245, 242, 237, 0.3);
+      }
+      .page-hero-sub {
+        font-size: 17px;
+        font-weight: 300;
+        color: rgba(245, 242, 237, 0.5);
+        max-width: 480px;
+        line-height: 1.7;
+        margin-top: 32px;
+        opacity: 0;
+        animation: fadeUp 0.8s 0.4s forwards;
+      }
+      /* Sections */
+      section {
+        padding: 100px 60px;
+      }
+      .section-label {
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 56px;
+      }
+      .section-label::after {
+        content: "";
+        flex: 1;
+        max-width: 48px;
+        height: 1px;
+        background: var(--accent);
+        opacity: 0.5;
+      }
+      /* Services list */
+      .svc-item {
+        display: grid;
+        grid-template-columns: 64px 1fr 1fr auto;
+        gap: 40px;
+        align-items: start;
+        padding: 48px 0;
+        border-bottom: 1px solid var(--border);
+        transition: background 0.2s;
+        position: relative;
+      }
+      .svc-item::before {
+        content: "";
+        position: absolute;
+        left: -60px;
+        right: -60px;
+        top: 0;
+        bottom: 0;
+        background: rgba(200, 255, 0, 0.02);
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .svc-item:hover::before {
+        opacity: 1;
+      }
+      .svc-item:first-child {
+        border-top: 1px solid var(--border);
+      }
+      .svc-num {
+        font-family: var(--font-display);
+        font-size: 13px;
+        font-weight: 600;
+        color: rgba(245, 242, 237, 0.2);
+        letter-spacing: 0.08em;
+        padding-top: 4px;
+      }
+      .svc-main-title {
+        font-family: var(--font-display);
+        font-size: clamp(22px, 3vw, 36px);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 12px;
+      }
+      .svc-main-desc {
+        font-size: 15px;
+        font-weight: 300;
+        color: rgba(245, 242, 237, 0.5);
+        line-height: 1.75;
+      }
+      .svc-includes {
+        padding-top: 4px;
+      }
+      .svc-includes-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(245, 242, 237, 0.25);
+        margin-bottom: 16px;
+      }
+      .svc-includes ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .svc-includes li {
+        font-size: 14px;
+        font-weight: 300;
+        color: rgba(245, 242, 237, 0.55);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .svc-includes li::before {
+        content: "";
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--accent);
+        flex-shrink: 0;
+      }
+      .svc-arrow {
+        width: 44px;
+        height: 44px;
+        border: 1px solid var(--border);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(245, 242, 237, 0.3);
+        transition:
+          border-color 0.2s,
+          color 0.2s,
+          transform 0.2s;
+        margin-top: 4px;
+        flex-shrink: 0;
+      }
+      .svc-item:hover .svc-arrow {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: rotate(45deg);
+      }
+      /* Process */
+      .process-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2px;
+      }
+      .process-step {
+        background: var(--card-bg);
+        padding: 48px 36px;
+        position: relative;
+        overflow: hidden;
+        transition: background 0.25s;
+      }
+      .process-step:hover {
+        background: #161616;
+      }
+      .process-step::after {
+        content: "";
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--accent);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .process-step:hover::after {
+        transform: scaleX(1);
+      }
+      .process-step-num {
+        font-family: var(--font-display);
+        font-size: 48px;
+        font-weight: 800;
+        color: rgba(200, 255, 0, 0.08);
+        line-height: 1;
+        margin-bottom: 24px;
+        transition: color 0.25s;
+      }
+      .process-step:hover .process-step-num {
+        color: rgba(200, 255, 0, 0.18);
+      }
+      .process-step-title {
+        font-family: var(--font-display);
+        font-size: 18px;
+        font-weight: 700;
+        margin-bottom: 12px;
+        letter-spacing: -0.01em;
+      }
+      .process-step-desc {
+        font-size: 14px;
+        font-weight: 300;
+        color: rgba(245, 242, 237, 0.45);
+        line-height: 1.7;
+      }
+      /* Pricing */
+      .pricing-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+      }
+      .price-card {
+        background: var(--card-bg);
+        padding: 48px 40px;
+        position: relative;
+        transition: background 0.25s;
+      }
+      .price-card.featured {
+        background: #141414;
+        border: 1px solid rgba(200, 255, 0, 0.25);
+      }
+      .price-badge {
+        display: inline-block;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 4px 12px;
+        background: var(--accent);
+        color: var(--black);
+        border-radius: 100px;
+        margin-bottom: 24px;
+      }
+      .price-name {
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 700;
+        margin-bottom: 8px;
+        letter-spacing: -0.01em;
+      }
+      .price-desc {
+        font-size: 13px;
+        font-weight: 300;
+        color: rgba(245, 242, 237, 0.4);
+        margin-bottom: 32px;
+        line-height: 1.6;
+      }
+      .price-amount {
+        font-family: var(--font-display);
+        font-size: 48px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1;
+        margin-bottom: 4px;
+      }
+      .price-amount span {
+        font-size: 20px;
+        font-weight: 400;
+        color: rgba(245, 242, 237, 0.4);
+        vertical-align: top;
+        padding-top: 8px;
+        display: inline-block;
+      }
+      .price-period {
+        font-size: 13px;
+        color: rgba(245, 242, 237, 0.3);
+        margin-bottom: 36px;
+      }
+      .price-features {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 40px;
+      }
+      .price-features li {
+        font-size: 14px;
+        font-weight: 300;
+        color: rgba(245, 242, 237, 0.6);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .price-features li::before {
+        content: "✓";
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 13px;
+      }
+      .price-features li.no {
+        color: rgba(245, 242, 237, 0.25);
+      }
+      .price-features li.no::before {
+        content: "—";
+        color: rgba(245, 242, 237, 0.2);
+      }
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-body);
+        font-size: 14px;
+        font-weight: 500;
+        padding: 14px 28px;
+        background: var(--accent);
+        color: var(--black);
+        border: none;
+        border-radius: 100px;
+        cursor: none;
+        text-decoration: none;
+        letter-spacing: 0.02em;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+        width: 100%;
+        justify-content: center;
+      }
+      .btn-primary:hover {
+        background: var(--accent-dim);
+        transform: scale(1.02);
+      }
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-body);
+        font-size: 14px;
+        font-weight: 500;
+        padding: 14px 28px;
+        background: transparent;
+        color: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 100px;
+        cursor: none;
+        text-decoration: none;
+        letter-spacing: 0.02em;
+        transition:
+          border-color 0.2s,
+          color 0.2s;
+        width: 100%;
+        justify-content: center;
+      }
+      .btn-outline:hover {
+        border-color: rgba(245, 242, 237, 0.4);
+        color: var(--white);
+      }
+      /* CTA strip */
+      .cta-strip {
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        padding: 64px 80px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 40px;
+      }
+      .cta-strip-title {
+        font-family: var(--font-display);
+        font-size: clamp(28px, 3.5vw, 48px);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        line-height: 0.95;
+      }
+      .cta-strip-title em {
+        font-style: italic;
+        font-weight: 400;
+        color: rgba(245, 242, 237, 0.3);
+      }
+      .cta-strip-actions {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        flex-shrink: 0;
+      }
+      .btn-cta {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-family: var(--font-body);
+        font-size: 15px;
+        font-weight: 500;
+        padding: 18px 36px;
+        background: var(--accent);
+        color: var(--black);
+        border: none;
+        border-radius: 100px;
+        cursor: none;
+        text-decoration: none;
+        transition:
+          background 0.2s,
+          transform 0.15s;
+      }
+      .btn-cta:hover {
+        background: var(--accent-dim);
+        transform: scale(1.03);
+      }
+      .btn-secondary {
+        font-size: 14px;
+        font-weight: 400;
+        color: rgba(245, 242, 237, 0.6);
+        text-decoration: none;
+        border-bottom: 1px solid rgba(245, 242, 237, 0.2);
+        padding-bottom: 2px;
+        transition:
+          color 0.2s,
+          border-color 0.2s;
+        cursor: none;
+      }
+      .btn-secondary:hover {
+        color: var(--white);
+        border-color: var(--white);
+      }
+      /* Footer */
+      footer {
+        padding: 60px 60px 40px;
+        border-top: 1px solid var(--border);
+      }
+      .footer-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 60px;
+      }
+      .footer-logo {
+        font-family: var(--font-display);
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+      .footer-logo span {
+        color: var(--accent);
+      }
+      .footer-tagline {
+        font-size: 14px;
+        font-weight: 300;
+        color: rgba(245, 242, 237, 0.35);
+        margin-top: 8px;
+      }
+      .footer-nav {
+        display: flex;
+        gap: 60px;
+      }
+      .footer-col-title {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: rgba(245, 242, 237, 0.35);
+        margin-bottom: 20px;
+      }
+      .footer-col a {
+        display: block;
+        font-size: 14px;
+        font-weight: 300;
+        color: rgba(245, 242, 237, 0.55);
+        text-decoration: none;
+        margin-bottom: 12px;
+        transition: color 0.2s;
+        cursor: none;
+      }
+      .footer-col a:hover {
+        color: var(--white);
+      }
+      .footer-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 32px;
+        border-top: 1px solid var(--border);
+      }
+      .footer-copy {
+        font-size: 13px;
+        color: rgba(245, 242, 237, 0.25);
+      }
+      .footer-socials {
+        display: flex;
+        gap: 20px;
+      }
+      .footer-socials a {
+        font-size: 13px;
+        font-weight: 500;
+        color: rgba(245, 242, 237, 0.3);
+        text-decoration: none;
+        letter-spacing: 0.04em;
+        transition: color 0.2s;
+        cursor: none;
+      }
+      .footer-socials a:hover {
+        color: var(--accent);
+      }
+      /* Reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1),
+          transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: none;
+      }
+      .reveal-delay-1 {
+        transition-delay: 0.1s;
+      }
+      .reveal-delay-2 {
+        transition-delay: 0.2s;
+      }
+      .reveal-delay-3 {
+        transition-delay: 0.3s;
+      }
+      .reveal-delay-4 {
+        transition-delay: 0.4s;
+      }
+      @keyframes fadeUp {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+
+      /* Hamburger button */
+      .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 4px;
+        z-index: 200;
+        flex-shrink: 0;
+      }
+      .hamburger span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--white);
+        border-radius: 2px;
+        transition:
+          transform 0.3s,
+          opacity 0.3s;
+      }
+      .hamburger.open span:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+      }
+      .hamburger.open span:nth-child(2) {
+        opacity: 0;
+      }
+      .hamburger.open span:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+      }
+
+      /* Mobile menu panel */
+      .mobile-menu {
+        display: flex;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 75%;
+        height: 100%;
+        background: rgba(10, 10, 10, 0.99);
+        z-index: 150;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 4px;
+        padding: 0 40px;
+        transform: translateX(100%);
+        transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        box-shadow: -8px 0 40px rgba(0, 0, 0, 0.5);
+      }
+      .mobile-menu.open {
+        transform: translateX(0);
+      }
+      .mobile-menu a {
+        font-family: var(--font-display);
+        font-size: 28px;
+        font-weight: 700;
+        color: rgba(245, 242, 237, 0.7);
+        text-decoration: none;
+        letter-spacing: -0.02em;
+        transition: color 0.2s;
+        padding: 10px 0;
+        width: 100%;
+      }
+      .mobile-menu a:hover,
+      .mobile-menu a.active {
+        color: var(--accent);
+      }
+      .mobile-menu-cta {
+        margin-top: 24px;
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        align-self: center;
+        padding: 14px 32px !important;
+        background: var(--accent) !important;
+        color: var(--black) !important;
+        border: none;
+        border-radius: 100px;
+        font-family: var(--font-body);
+        font-size: 15px !important;
+        font-weight: 500;
+        text-decoration: none;
+        transition: background 0.2s;
+        width: auto !important;
+      }
+      .mobile-menu-cta:hover {
+        background: var(--accent-dim) !important;
+        color: var(--black) !important;
+      }
+      .mobile-menu-close {
+        position: absolute;
+        top: 24px;
+        right: 24px;
+        width: 40px;
+        height: 40px;
+        background: none;
+        border: 1px solid rgba(245, 242, 237, 0.2);
+        border-radius: 50%;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+      }
+      .mobile-menu-close span {
+        position: absolute;
+        width: 16px;
+        height: 2px;
+        background: var(--white);
+        border-radius: 2px;
+      }
+      .mobile-menu-close span:nth-child(1) {
+        transform: rotate(45deg);
+      }
+      .mobile-menu-close span:nth-child(2) {
+        transform: rotate(-45deg);
+      }
+
+      /* ============================================
+         MOBILE & TABLET RESPONSIVE STYLES
+         Breakpoints: tablet ≤ 900px, mobile ≤ 600px
+         ============================================ */
+
+      @media (max-width: 900px) {
+        nav {
+          padding: 20px 32px !important;
+          overflow: visible !important;
+        }
+        nav.scrolled {
+          padding: 14px 32px !important;
+        }
+        .nav-links,
+        .nav-cta {
+          display: none;
+        }
+        .hamburger {
+          display: flex !important;
+        }
+
+        /* Page hero */
+        .page-hero {
+          padding: 120px 28px 60px;
+        }
+
+        /* Sections */
+        section {
+          padding: 60px 28px;
+        }
+
+        /* Story grid (about) */
+        .story-grid {
+          grid-template-columns: 1fr;
+          gap: 48px;
+        }
+        .story-img-box {
+          aspect-ratio: 16/9;
+        }
+
+        /* Team grid (about) */
+        .team-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        /* Values grid (about) */
+        .values-grid {
+          grid-template-columns: 1fr;
+        }
+        .value-item {
+          padding: 36px 28px;
+        }
+
+        /* CTA strip */
+        .cta-strip {
+          flex-direction: column;
+          align-items: flex-start;
+          padding: 48px 36px;
+          gap: 28px;
+        }
+        .cta-strip > div {
+          flex-shrink: unset;
+        }
+
+        /* Footer */
+        footer {
+          padding: 48px 28px 32px;
+        }
+        .footer-top {
+          flex-direction: column;
+          gap: 40px;
+          margin-bottom: 40px;
+        }
+        .footer-nav {
+          gap: 36px;
+        }
+        .footer-bottom {
+          flex-direction: column;
+          gap: 16px;
+          align-items: flex-start;
+        }
+
+        /* Blog hero */
+        .page-hero-inner {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 32px;
+        }
+        .newsletter-inline {
+          max-width: 100%;
+          width: 100%;
+        }
+
+        /* Blog featured post */
+        .featured-post {
+          grid-template-columns: 1fr;
+        }
+        .featured-post-visual {
+          min-height: 240px;
+        }
+        .featured-post-info {
+          padding: 36px 28px;
+        }
+
+        /* Blog posts grid */
+        .posts-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        /* Newsletter section */
+        .newsletter-section {
+          flex-direction: column;
+          padding: 48px 28px;
+          gap: 32px;
+        }
+        .newsletter-big-form {
+          min-width: 0;
+          width: 100%;
+        }
+
+        /* Contact layout */
+        .contact-layout {
+          grid-template-columns: 1fr;
+          padding-top: 80px;
+        }
+        .contact-left {
+          padding: 60px 28px;
+          border-right: none;
+          border-bottom: 1px solid var(--border);
+        }
+        .contact-right {
+          padding: 60px 28px;
+        }
+
+        /* Portfolio grid */
+        .projects-grid {
+          grid-template-columns: 1fr;
+        }
+
+        /* Case studies */
+        .case-study-header {
+          grid-template-columns: 1fr;
+        }
+        .case-study-info {
+          padding: 40px 28px;
+        }
+        .case-study-visual {
+          min-height: 240px;
+        }
+
+        /* Services list */
+        .svc-item {
+          grid-template-columns: 40px 1fr;
+          gap: 20px 24px;
+        }
+        .svc-item::before {
+          left: 0;
+          right: 0;
+        }
+        .svc-includes {
+          grid-column: 2;
+        }
+        .svc-arrow {
+          display: none;
+        }
+
+        /* Process grid */
+        .process-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        /* Pricing grid */
+        .pricing-grid {
+          grid-template-columns: 1fr;
+          max-width: 480px;
+          width: 100%;
+          margin-left: auto;
+          margin-right: auto;
+        }
+        .price-card {
+          padding: 40px 32px;
+          box-sizing: border-box;
+        }
+      }
+
+      @media (max-width: 600px) {
+        nav {
+          padding: 16px 20px !important;
+        }
+        nav.scrolled {
+          padding: 12px 20px !important;
+        }
+        .nav-links {
+          display: none !important;
+        }
+        .nav-cta {
+          display: none !important;
+        }
+        .hamburger {
+          display: flex !important;
+        }
+        /* Page hero */
+        .page-hero {
+          padding: 110px 20px 48px;
+        }
+        .page-hero h1 {
+          font-size: clamp(34px, 10vw, 56px) !important;
+          line-height: 1.05 !important;
+        }
+
+        /* Sections */
+        section {
+          padding: 48px 20px;
+        }
+
+        /* Team grid single col */
+        .team-grid {
+          grid-template-columns: 1fr;
+        }
+
+        /* Blog posts single col */
+        .posts-grid {
+          grid-template-columns: 1fr;
+        }
+
+        /* Form row single col */
+        .form-row {
+          grid-template-columns: 1fr;
+        }
+
+        /* Type grid */
+        .type-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        /* Process grid single col */
+        .process-grid {
+          grid-template-columns: 1fr;
+        }
+
+        /* Pricing grid full width on small mobile */
+        .pricing-grid {
+          grid-template-columns: 1fr;
+          max-width: 100%;
+          width: 100%;
+        }
+        .price-card {
+          padding: 32px 20px;
+          width: 100%;
+          box-sizing: border-box;
+          overflow: hidden;
+        }
+        .price-amount {
+          font-size: 40px;
+        }
+        .price-features li {
+          font-size: 13px;
+          word-break: break-word;
+        }
+        .btn-primary,
+        .btn-outline {
+          width: 100%;
+          box-sizing: border-box;
+        }
+
+        /* Case metrics wrap */
+        .case-metrics {
+          flex-wrap: wrap;
+          gap: 20px;
+        }
+
+        /* Footer socials wrap */
+        .footer-socials {
+          flex-wrap: wrap;
+          gap: 12px;
+        }
+
+        /* CTA strip */
+        .cta-strip {
+          padding: 36px 20px;
+        }
+
+        /* Newsletter big form stacked */
+        .newsletter-big-form {
+          flex-direction: column;
+        }
+
+        /* Footer */
+        .footer-top {
+          flex-direction: column !important;
+          gap: 32px !important;
+        }
+        .footer-nav {
+          flex-direction: column !important;
+          gap: 24px !important;
+        }
+        .footer-bottom {
+          flex-direction: column !important;
+          gap: 14px !important;
+          text-align: center !important;
+          align-items: center !important;
+        }
+        .footer-socials {
+          justify-content: center !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cursor" id="cursor"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+
+    <!-- NAV -->
+    <nav id="nav">
+      <a href="#" class="nav-logo">Nexora</a>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html" style="color: white">Services</a></li>
+        <li><a href="portfolio.html">Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="blog.html">Blog</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button class="nav-cta" onclick="">
+        <a href="services.html" style="text-decoration: none; color: black"
+          >Start a Project</a
+        >
+      </button>
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <button class="mobile-menu-close" id="menuClose" aria-label="Close menu">
+        <span></span><span></span>
+      </button>
+      <a href="index.html">Home</a>
+      <a href="services.html" style="color: white">Services</a>
+      <a href="portfolio.html">Work</a>
+      <a href="about.html">About</a>
+      <a href="blog.html">Blog</a>
+      <a href="contact.html">Contact</a>
+      <a href="contact.html" class="mobile-menu-cta">Start a Project</a>
+    </div>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="page-hero-bg"></div>
+      <div class="page-tag">What we do</div>
+      <h1>Services that<br /><em>move the needle.</em></h1>
+      <p class="page-hero-sub">
+        Every service we offer connects directly to a business outcome. No
+        filler, no fluff — just the work that grows your company.
+      </p>
+    </div>
+
+    <!-- SERVICES LIST -->
+    <section>
+      <div class="section-label reveal" id="services">Our services</div>
+
+      <div class="svc-item reveal">
+        <div class="svc-num">01</div>
+        <div>
+          <div class="svc-main-title" id="web">Web Design</div>
+          <div class="svc-main-desc">
+            Custom interfaces that reflect your brand and convert your visitors.
+            We design for humans first — every layout, every interaction, every
+            micro-detail is intentional. No templates, no shortcuts.
+          </div>
+        </div>
+        <div class="svc-includes">
+          <div class="svc-includes-label">What's included</div>
+          <ul>
+            <li>Brand discovery & moodboarding</li>
+            <li>Wireframes & interactive prototypes</li>
+            <li>Full responsive UI design</li>
+            <li>Component library & design system</li>
+            <li>Handoff-ready Figma files</li>
+          </ul>
+        </div>
+        <div class="svc-arrow">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          >
+            <path d="M3 13L13 3M13 3H6M13 3V10" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="svc-item reveal reveal-delay-1">
+        <div class="svc-num">02</div>
+        <div>
+          <div class="svc-main-title" id="development">Development</div>
+          <div class="svc-main-desc">
+            Fast, accessible, and maintainable code that scales with your
+            business. We build everything from marketing sites to full-stack web
+            apps — clean, documented, and handed off with care.
+          </div>
+        </div>
+        <div class="svc-includes">
+          <div class="svc-includes-label">What's included</div>
+          <ul>
+            <li>React / Next.js / Webflow builds</li>
+            <li>CMS integration (Sanity, Contentful)</li>
+            <li>API integrations & backend logic</li>
+            <li>Performance & accessibility audits</li>
+            <li>Deployment & CI/CD setup</li>
+          </ul>
+        </div>
+        <div class="svc-arrow">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          >
+            <path d="M3 13L13 3M13 3H6M13 3V10" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="svc-item reveal reveal-delay-2">
+        <div class="svc-num">03</div>
+        <div>
+          <div class="svc-main-title" id="seo">SEO & Performance</div>
+          <div class="svc-main-desc">
+            A beautiful site no one finds is a wasted investment. We optimise
+            for Core Web Vitals, structured data, and on-page SEO so your site
+            ranks, loads fast, and keeps visitors engaged.
+          </div>
+        </div>
+        <div class="svc-includes">
+          <div class="svc-includes-label">What's included</div>
+          <ul>
+            <li>Technical SEO audit & fixes</li>
+            <li>Core Web Vitals optimisation</li>
+            <li>Structured data & schema markup</li>
+            <li>Content strategy & keyword mapping</li>
+            <li>Monthly performance reporting</li>
+          </ul>
+        </div>
+        <div class="svc-arrow">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          >
+            <path d="M3 13L13 3M13 3H6M13 3V10" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="svc-item reveal">
+        <div class="svc-num">04</div>
+        <div>
+          <div class="svc-main-title" id="identity">Brand Identity</div>
+          <div class="svc-main-desc">
+            Your brand is what people remember when you're not in the room. We
+            build identities that are distinct, flexible, and impossible to
+            ignore — from logo through to a full brand system.
+          </div>
+        </div>
+        <div class="svc-includes">
+          <div class="svc-includes-label">What's included</div>
+          <ul>
+            <li>Logo design & variations</li>
+            <li>Color palette & typography system</li>
+            <li>Brand voice & messaging guide</li>
+            <li>Brand guidelines document</li>
+            <li>Social & print asset templates</li>
+          </ul>
+        </div>
+        <div class="svc-arrow">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          >
+            <path d="M3 13L13 3M13 3H6M13 3V10" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="svc-item reveal reveal-delay-1">
+        <div class="svc-num">05</div>
+        <div>
+          <div class="svc-main-title" id="ecommerce">E-Commerce</div>
+          <div class="svc-main-desc">
+            Online stores built to sell. We design and develop Shopify and
+            custom e-commerce experiences with conversion-optimised product
+            pages, seamless checkout, and post-purchase flows that retain
+            customers.
+          </div>
+        </div>
+        <div class="svc-includes">
+          <div class="svc-includes-label">What's included</div>
+          <ul>
+            <li>Shopify or custom storefront build</li>
+            <li>Product page & PDP optimisation</li>
+            <li>Cart & checkout UX design</li>
+            <li>Email & retention integration</li>
+            <li>Analytics & conversion tracking</li>
+          </ul>
+        </div>
+        <div class="svc-arrow">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          >
+            <path d="M3 13L13 3M13 3H6M13 3V10" />
+          </svg>
+        </div>
+      </div>
+
+      <div class="svc-item reveal reveal-delay-2">
+        <div class="svc-num">06</div>
+        <div>
+          <div class="svc-main-title" id="growth">Growth & Analytics</div>
+          <div class="svc-main-desc">
+            We don't disappear after launch. Ongoing strategy, A/B testing, and
+            conversion rate optimisation keeps your site performing — not just
+            looking good. We grow with you.
+          </div>
+        </div>
+        <div class="svc-includes">
+          <div class="svc-includes-label">What's included</div>
+          <ul>
+            <li>GA4 & heatmap setup</li>
+            <li>A/B & multivariate testing</li>
+            <li>Landing page optimisation</li>
+            <li>Monthly growth reports</li>
+            <li>Quarterly strategy review</li>
+          </ul>
+        </div>
+        <div class="svc-arrow">
+          <svg
+            width="16"
+            height="16"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          >
+            <path d="M3 13L13 3M13 3H6M13 3V10" />
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section style="padding-top: 0">
+      <div class="section-label reveal">How we work</div>
+      <div class="process-grid">
+        <div class="process-step reveal reveal-delay-1">
+          <div class="process-step-num">01</div>
+          <div class="process-step-title">Discovery</div>
+          <div class="process-step-desc">
+            We dig into your business, your users, and your goals. A 60-minute
+            kick-off call plus a detailed brief sets the foundation for
+            everything that follows.
+          </div>
+        </div>
+        <div class="process-step reveal reveal-delay-2">
+          <div class="process-step-num">02</div>
+          <div class="process-step-title">Design</div>
+          <div class="process-step-desc">
+            Wireframes first, then high-fidelity. We present at each stage so
+            nothing is a surprise. You get two rounds of revisions before
+            anything is finalised.
+          </div>
+        </div>
+        <div class="process-step reveal reveal-delay-3">
+          <div class="process-step-num">03</div>
+          <div class="process-step-title">Build</div>
+          <div class="process-step-desc">
+            Clean, documented code. Weekly check-ins. A staging environment you
+            can review any time. We build in the open so you're never left
+            wondering.
+          </div>
+        </div>
+        <div class="process-step reveal reveal-delay-4">
+          <div class="process-step-num">04</div>
+          <div class="process-step-title">Launch & Grow</div>
+          <div class="process-step-desc">
+            We handle deployment, QA, and hand-off. Post-launch we monitor
+            performance and remain available for support, improvements, and
+            ongoing growth work.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section style="padding-top: 0">
+      <div class="section-label reveal">Pricing</div>
+      <div class="pricing-grid">
+        <div class="price-card reveal reveal-delay-1">
+          <div class="price-name">Starter</div>
+          <div class="price-desc">
+            Perfect for new businesses and solo founders who need a strong
+            online presence fast.
+          </div>
+          <div class="price-amount"><span>€</span>380</div>
+          <div class="price-period">one-time project fee</div>
+          <ul class="price-features">
+            <li>Up to 5 pages</li>
+            <li>Custom design</li>
+            <li>Mobile responsive</li>
+            <li>Basic SEO setup</li>
+            <li class="no">E-commerce</li>
+            <li class="no">Growth retainer</li>
+          </ul>
+          <a href="contact.html" class="btn-outline">Get started</a>
+        </div>
+        <div class="price-card featured reveal reveal-delay-2">
+          <div class="price-badge">Most popular</div>
+          <div class="price-name">Growth</div>
+          <div class="price-desc">
+            For growing brands who want a site that works as hard as they do —
+            and keeps improving.
+          </div>
+          <div class="price-amount"><span>€</span>680</div>
+          <div class="price-period">one-time + optional retainer</div>
+          <ul class="price-features">
+            <li>Up to 12 pages</li>
+            <li>Custom design system</li>
+            <li>Mobile + tablet optimised</li>
+            <li>Full SEO & performance setup</li>
+            <li>CMS + integrations</li>
+            <li>E-commerce ready</li>
+            <li class="no">Growth retainer</li>
+          </ul>
+          <a href="contact.html" class="btn-primary">Get started</a>
+        </div>
+        <div class="price-card reveal reveal-delay-3">
+          <div class="price-name">Scale</div>
+          <div class="price-desc">
+            For established businesses who want a long-term partner invested in
+            their growth.
+          </div>
+          <div class="price-amount">Custom</div>
+          <div class="price-period">scoped per project</div>
+          <ul class="price-features">
+            <li>Unlimited pages</li>
+            <li>Full brand identity</li>
+            <li>Custom web application</li>
+            <li>SEO, analytics & CRO</li>
+            <li>API & backend development</li>
+            <li>E-commerce & integrations</li>
+            <li>Ongoing growth retainer</li>
+          </ul>
+          <a href="contact.html" class="btn-outline">Let's talk</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="padding-top: 0; padding-bottom: 120px">
+      <div class="cta-strip reveal">
+        <div class="cta-strip-title">
+          Not sure which<br /><em>plan fits you?</em>
+        </div>
+        <div class="cta-strip-actions">
+          <a href="contact.html" class="btn-cta">Book a free call</a>
+          <a href="portfolio.html" class="btn-secondary">See our work first</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-top">
+        <div>
+          <div class="footer-logo">Nexora</div>
+          <div class="footer-tagline">
+            Digital agency for brands that mean business.
+          </div>
+        </div>
+        <div class="footer-nav">
+          <div class="footer-col">
+            <div class="footer-col-title">Services</div>
+            <a href="services.html#services">Web Design</a>
+            <a href="services.html#services">Development</a>
+            <a href="services.html#services">SEO & Performance</a>
+            <a href="services.html#services">E-Commerce</a>
+          </div>
+          <div class="footer-col">
+            <div class="footer-col-title">Company</div>
+            <a href="about.html">About</a>
+            <a href="portfolio.html">Work</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="footer-copy">
+          © 2026 Nexora Digital Agency. All rights reserved.
+        </div>
+        <div class="footer-socials">
+          <a href="#">LinkedIn</a>
+          <a href="#">Instagram</a>
+          <a href="#">Tik Tok</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const cursor = document.getElementById("cursor"),
+        ring = document.getElementById("cursorRing");
+      let mx = 0,
+        my = 0,
+        rx = 0,
+        ry = 0;
+      document.addEventListener("mousemove", (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        cursor.style.left = mx + "px";
+        cursor.style.top = my + "px";
+      });
+      function animRing() {
+        rx += (mx - rx) * 0.12;
+        ry += (my - ry) * 0.12;
+        ring.style.left = rx + "px";
+        ring.style.top = ry + "px";
+        requestAnimationFrame(animRing);
+      }
+      animRing();
+      const nav = document.getElementById("nav");
+      window.addEventListener("scroll", () =>
+        nav.classList.toggle("scrolled", window.scrollY > 60),
+      );
+      const reveals = document.querySelectorAll(".reveal");
+      const obs = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (e.isIntersecting) e.target.classList.add("visible");
+          }),
+        { threshold: 0.1 },
+      );
+      reveals.forEach((el) => obs.observe(el));
+
+      // ── Mobile menu ──
+      const hamburger = document.getElementById("hamburger");
+      const mobileMenu = document.getElementById("mobileMenu");
+      const menuClose = document.getElementById("menuClose");
+      function closeMenu() {
+        hamburger.classList.remove("open");
+        mobileMenu.classList.remove("open");
+        document.body.style.overflow = "";
+      }
+      hamburger.addEventListener("click", () => {
+        hamburger.classList.toggle("open");
+        mobileMenu.classList.toggle("open");
+        document.body.style.overflow = mobileMenu.classList.contains("open")
+          ? "hidden"
+          : "";
+      });
+      menuClose.addEventListener("click", closeMenu);
+      mobileMenu
+        .querySelectorAll("a:not(.mobile-menu-cta)")
+        .forEach((a) => a.addEventListener("click", closeMenu));
+    </script>
+  </body>
+</html>
